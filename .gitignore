@@ -18,3 +18,4 @@ rt/conf.h
 !test/
 !test/*.js
 !Zuma.html
+!assets/*.jpg

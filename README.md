@@ -1,15 +1,39 @@
-![Phaaze Games, port by mym](assets/logo.png)
+<p align="center"><img src="assets/logo.png" alt="Phaaze Games, port by mym" width="520"></p>
 
-# Zuma web port
+<h1 align="center">Zuma web port</h1>
 
-**Zuma** (Xbox Live Arcade, 2005) in one HTML file. Not a remake: the original game code runs in your browser.
+<p align="center">
+The real <b>Zuma</b> from Xbox Live Arcade (2005), running in your browser from one HTML file.<br>
+Ported by mym, Phaaze Games. <a href="https://discord.gg/gnndNWXZtC">Join the Discord</a>
+</p>
 
-Ported by mym, Phaaze Games. [Discord](https://discord.gg/gnndNWXZtC)
+<p align="center">
+<a href="#play">Play</a> | <a href="#controls">Controls</a> | <a href="#build-it-yourself">Build it yourself</a> | <a href="#questions">Questions</a>
+</p>
+
+![Main menu](assets/menu.jpg)
+
+| Level 7-6 | Level 13-1, Space |
+|---|---|
+| ![Level 7-6](assets/level.jpg) | ![Space, the last level](assets/space.jpg) |
+
+This is not a remake. The original Xbox 360 game code is turned into WebAssembly, and a small stand-in for the console runs it.
+
+## What is in it
+
+- All 76 Adventure levels, plus Gauntlet
+- Online leaderboards, on the game's own Leaderboards screen
+- All 12 achievements
+- Mouse, keyboard, gamepad and touch controls, and you can change the keys
+- An Extras menu with picture settings, a sound player and save files
+- A couple of secrets
 
 ## Play
 
-1. Download zuma.html OR make `Zuma.html` from your copy. See [Build it yourself](#build-it-yourself).
-2. Open it in your browser. Tested in Edge on Windows.
+1. Download `Zuma.html`, or make it from your own copy. See [Build it yourself](#build-it-yourself).
+2. Open it in your browser. No install, no server.
+
+Tested in Edge on Windows. Other browsers should work, but have not been tested yet.
 
 ## Controls
 
@@ -23,18 +47,6 @@ Ported by mym, Phaaze Games. [Discord](https://discord.gg/gnndNWXZtC)
 | Extras menu | F1 |
 | Change keys | F2 |
 | Debug tools | Type `mym` (that round stays off the leaderboards) |
-
-## What is in it
-
-- All 76 Adventure levels, plus Gauntlet
-- Online leaderboards, if you set them up
-- Achievements, saves and key remapping
-
-Saves stay in your browser. Use **Extras > Save to file** for a backup.
-
-## Who owns what
-
-Zuma belongs to PopCap Games / EA. This is a fan project. It is not made, approved or backed by PopCap, EA, Oberon Media or Microsoft.
 
 ## Build it yourself
 
@@ -75,3 +87,20 @@ Scores come from the player's browser, so a skilled cheater can fake them.
 | `tools` | Unpack, recompile, build and pack |
 | `rt` | Xbox stand-ins, menus and the page itself |
 | `test` | Automatic checks in headless Edge |
+
+## Questions
+
+**Where are my saves?** In your browser. If you clear your browser data, they are gone. Use **Extras > Save to file** for a backup.
+
+**How do I set my name on the leaderboards?** Press F2 and type it in the name box.
+
+**Do I need the internet?** Only for the leaderboards. Scores you make offline are sent later.
+
+**Something broke?** Open an issue here or tell us on [Discord](https://discord.gg/gnndNWXZtC). Say which browser you use and what you did.
+
+## Credits
+
+- Port: mym, Phaaze Games
+- Original game: PopCap Games and Oberon Media
+
+Zuma belongs to PopCap Games / EA. This is a fan project. It is not made, approved or backed by PopCap, EA, Oberon Media or Microsoft.

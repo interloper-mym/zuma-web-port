@@ -8,9 +8,7 @@ Ported by mym, Phaaze Games. [Discord](https://discord.gg/gnndNWXZtC)
 
 ## Play
 
-The game itself is not in this repo. You need your own copy of Zuma for Xbox Live Arcade.
-
-1. Make `Zuma.html` from your copy. See [Build it yourself](#build-it-yourself).
+1. Download zuma.html OR make `Zuma.html` from your copy. See [Build it yourself](#build-it-yourself).
 2. Open it in your browser. Tested in Edge on Windows.
 
 ## Controls
@@ -37,7 +35,6 @@ Saves stay in your browser. Use **Extras > Save to file** for a backup.
 ## Who owns what
 
 Zuma belongs to PopCap Games / EA. This is a fan project. It is not made, approved or backed by PopCap, EA, Oberon Media or Microsoft.
-This repo has only the port code: no game code, art, sound or keys. Please do not share the finished `Zuma.html`, because it holds the whole game.
 
 ## Build it yourself
 

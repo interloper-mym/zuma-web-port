@@ -1,0 +1,19 @@
+# never commit game data or anything built from it
+*
+!.gitignore
+!README.md
+!make.js
+!supabase.sql
+!assets/
+!assets/logo.png
+!rt/
+!rt/*.js
+!rt/*.cpp
+!rt/*.h
+!rt/page.html
+rt/conf.h
+!tools/
+!tools/*.js
+!tools/*.py
+!test/
+!test/*.js

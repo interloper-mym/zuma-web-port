@@ -1,0 +1,4 @@
+// tiny Xenos VS/PS summary: vfetch + tfetch list
+function ucode(u){const cf=[],out=[];for(let i=0;i+2<u.length;i+=3){cf.push([u[i],u[i+1]&0xffff],[((u[i+1]>>>16)|(u[i+2]<<16))>>>0,u[i+2]>>>16]);if(cf.slice(-2).some(c=>{const o=c[1]>>>12;return o===2||o===4||o===6||o===14}))break}
+for(const c of cf){const o=c[1]>>>12;if(!((o>=1&&o<=6)||o===13||o===14))continue;const ad=c[0]&0xfff,n=c[0]>>>12&7,ser=(c[0]>>>16)&0xfff;for(let j=0;j<n;j++){const b=(ad+j)*3;if(b+2>=u.length)break;const[a,d,e]=[u[b],u[b+1],u[b+2]];if(ser>>>(j*2)&1){const op=a&31;if(op===0)out.push({t:'v',dst:a>>>12&63,k:(a>>>20&31)*3+(a>>>25&3),swz:d&0xfff,sg:d>>>12&1,int:d>>>13&1,fmt:d>>>16&63,mini:d>>>30&1,stride:e&255,off:e>>>8&0x7fffff});else out.push({t:'t',op,dst:a>>>12&63,src:a>>>5&63,k:a>>>20&31,ssw:a>>>26,dsw:d&0xfff})}else out.push({t:'a',w:[a,d,e].map(x=>(x>>>0).toString(16).padStart(8,'0')).join(' ')})}}return out}
+if(typeof module!=='undefined')module.exports={ucode};

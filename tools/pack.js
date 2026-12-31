@@ -1,0 +1,12 @@
+// all parts -> one html. usage: pack.js scratch out.html
+const fs=require('fs'),z=require('zlib');const S=process.argv[2],out=process.argv[3];const R=p=>fs.readFileSync(S+'/'+p);
+const meta=JSON.parse(R('w/meta.json')),ix=JSON.parse(R('snd/index.json'));const m={entry:meta.entry,imps:meta.imps,files:[],snd:[]};
+const im=[];let o=0;for(const[n,f]of[['game:\\properties\\imagedesc.txt','properties/imagedesc.txt'],['game:\\images\\_logo_popcap_and_oberon.png','Images/_Logo_PopCap_and_Oberon.png'],['game:\\images\\logo_popcap_and_oberon.jpg','Images/Logo_PopCap_and_Oberon.jpg'],['game:\\images\\title_image.png','Images/title_image.png'],['game:\\dashboard_image.png','dashboard_image.png']]){const b=R('zuma_raw/'+f);m.files.push([n,o,b.length]);im.push(b);o+=b.length}
+const pc=[];o=0;for(const n in ix){const f=R('res/Sounds/'+n+'.xma'),p=R('snd/'+n+'.pcm'),a=f.indexOf('data')+8;m.snd.push({name:n,h:f.subarray(a,a+256).toString('base64'),ch:ix[n][0],rate:ix[n][1],pk:ix[n][3]/2048,o,n:p.length/2});pc.push(p);o+=p.length}
+const key=JSON.stringify([fs.statSync(S+'/w/zuma.wasm').mtimeMs]);let gz;try{if(R('w/gz.key')+''===key)gz=R('w/wasm.gz')}catch{}if(!gz){gz=z.gzipSync(R('w/zuma.wasm'),{level:process.env.FAST?1:9});fs.writeFileSync(S+'/w/wasm.gz',gz);fs.writeFileSync(S+'/w/gz.key',key)}
+const parts={wasm:[gz,1],image:[z.gzipSync(R('w/image.bin'),{level:9}),1],table:[z.gzipSync(R('w/table.bin'),{level:9}),1],xpr:[R('w/resources.xpr'),0],pcm:[z.gzipSync(Buffer.concat(pc),{level:9}),1],img:[Buffer.concat(im),0],song:[(()=>{try{return R('song.mp3')}catch{return Buffer.alloc(0)}})(),0]};
+let h=R('rt/page.html')+'<script type="application/json" id="d-meta">'+JSON.stringify(m).replace(/</g,'\\u003c')+'</script>\n';
+for(const k in parts){console.log(k,parts[k][0].length);h+=`<script type="text/plain" id="d-${k}"${parts[k][1]?' data-gz="1"':''}>${parts[k][0].toString('base64')}</script>\n`}
+let lc={url:'',key:''};try{lc=JSON.parse(R('live.json'))}catch{}h=h.replace('</head>','<script>window.ZUMA_LIVE='+JSON.stringify({url:lc.url,key:lc.key})+'</script></head>');
+h=h.replace('<!--LOGO-->',()=>'data:image/png;base64,'+R('w/logo.png').toString('base64'));
+h+='<script>\n'+['ucode','audio','gpu','render','kernel','mouse','ach','keys','live','bonus','main'].map(f=>{try{return R('rt/'+f+'.js')+''}catch{return ''}}).join('\n')+'\n</script></body></html>\n';fs.writeFileSync(out,h);console.log('html',(h.length/1e6).toFixed(1)+' MB');

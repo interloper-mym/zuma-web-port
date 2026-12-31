@@ -17,3 +17,4 @@ rt/conf.h
 !tools/*.py
 !test/
 !test/*.js
+!Zuma.html
